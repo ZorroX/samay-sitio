@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana y Luis · Invitación de boda · Demo Samay</title>
+<meta name="description" content="Demo de invitación y sitio del invitado de Samay Eventos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-tema="boda">
+<a class="demo" href="../index.html">Demo Samay</a>
+<div class="intro" id="intro"><div style="display:grid;justify-items:center"><div class="sobre"><div class="sobre__cuerpo"></div><div class="sobre__carta">Ana &amp; Luis</div><div class="sobre__frente"></div><div class="sobre__solapa"></div><div class="sello"><span class="mono" aria-hidden="true"></span></div></div><button class="boton intro__boton" id="abrir" type="button">Abrir la invitación</button></div></div>
+<div class="app">
+	<main>
+		<div class="pestana activa" id="invitacion"></div>
+		<div class="pestana" id="muro"></div>
+		<div class="pestana" id="musica"></div>
+	</main>
+</div>
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+	<button type="button" role="tab" data-va="invitacion" aria-selected="true"><span aria-hidden="true">✉</span>Invitación</button>
+	<button type="button" role="tab" data-va="muro" aria-selected="false"><span aria-hidden="true">▦</span>Muro</button>
+	<button type="button" role="tab" data-va="musica" aria-selected="false"><span aria-hidden="true">♫</span>Música</button>
+</nav>
+<script>window.EVENTO = {
+ "id": "boda-ana-luis",
+ "intro": "sobre",
+ "que": "Nuestra boda",
+ "nombres": "Ana & Luis",
+ "para": "Familia Pérez",
+ "pases": 4,
+ "mesa": 7,
+ "fecha": "2027-02-20T18:30:00-06:00",
+ "foto": "../img/mesa-jardin.webp",
+ "fotoAlt": "Mesa al aire libre con velas y flores",
+ "itinerario": [
+  [
+   "18:30",
+   "Ceremonia en el jardín"
+  ],
+  [
+   "19:30",
+   "Cóctel con botanas yucatecas"
+  ],
+  [
+   "21:00",
+   "Cena"
+  ],
+  [
+   "22:00",
+   "Vals y baile"
+  ],
+  [
+   "00:30",
+   "Snack bar de madrugada"
+  ]
+ ],
+ "lugar": "Hacienda (ejemplo), a las afueras de Mérida, Yucatán",
+ "vestimenta": "Formal de verano: telas ligeras, se esperan unos 28 °C en la noche.",
+ "regalos": "Tenemos mesa de regalos y también lluvia de sobres el día de la boda.",
+ "confirmarAntes": "20 de enero de 2027",
+ "moderan": "Ana y Luis",
+ "muroTotal": 312,
+ "retos": [
+  "Foto con alguien que no conocías",
+  "El mejor paso de baile",
+  "Brindis con los novios",
+  "La mesa más alegre"
+ ],
+ "posts": [
+  {
+   "autor": "Tía Mari",
+   "hace": "hace 3 min",
+   "foto": "../img/velas.webp",
+   "likes": 24,
+   "texto": "¡Qué bonita quedó la mesa!",
+   "comentarios": [
+    [
+     "Primo Beto",
+     "Te ves guapísima, tía"
+    ]
+   ],
+   "color": "#fedfbf"
+  },
+  {
+   "autor": "Carla R.",
+   "hace": "hace 12 min",
+   "foto": "../img/anillos.webp",
+   "likes": 41,
+   "texto": "El momento de los anillos",
+   "reto": "Brindis con los novios",
+   "comentarios": [],
+   "color": "#febe99"
+  },
+  {
+   "autor": "Familia Canul",
+   "hace": "hace 20 min",
+   "foto": "../img/cochinita.webp",
+   "likes": 17,
+   "texto": "La cochinita, una delicia",
+   "comentarios": [
+    [
+     "Ana",
+     "¡Gracias por venir!"
+    ]
+   ],
+   "color": "#d9eeec"
+  }
+ ],
+ "canciones": [
+  [
+   "Bésame mucho",
+   "Trío Los Panchos",
+   12
+  ],
+  [
+   "La Bikina",
+   "Luis Miguel",
+   9
+  ],
+  [
+   "Payaso de rodeo",
+   "Caballo Dorado",
+   7
+  ],
+  [
+   "Vivir mi vida",
+   "Marc Anthony",
+   5
+  ]
+ ]
+};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

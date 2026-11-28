@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mateo cumple 5 · Demo Samay</title>
+<meta name="description" content="Demo de invitación y sitio del invitado de Samay Eventos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-tema="infantil">
+<a class="demo" href="../index.html">Demo Samay</a>
+<div class="intro" id="intro"><div class="intro__texto"><h2>¡Mateo cumple 5!</h2><p>Te invitamos a su fiesta</p></div><button class="boton boton--borde" id="saltar" type="button" style="position:absolute;bottom:28px;z-index:3">Saltar</button></div>
+<div class="app">
+	<main>
+		<div class="pestana activa" id="invitacion"></div>
+		<div class="pestana" id="muro"></div>
+		<div class="pestana" id="musica"></div>
+	</main>
+</div>
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+	<button type="button" role="tab" data-va="invitacion" aria-selected="true"><span aria-hidden="true">✉</span>Invitación</button>
+	<button type="button" role="tab" data-va="muro" aria-selected="false"><span aria-hidden="true">▦</span>Muro</button>
+	<button type="button" role="tab" data-va="musica" aria-selected="false"><span aria-hidden="true">♫</span>Música</button>
+</nav>
+<script>window.EVENTO = {
+ "id": "infantil-mateo",
+ "intro": "globos",
+ "que": "Mi fiesta de cumpleaños",
+ "nombres": "Mateo cumple 5",
+ "para": "Familia Pérez",
+ "pases": 3,
+ "mesa": 4,
+ "fecha": "2027-03-06T16:00:00-06:00",
+ "foto": "../img/pastel.webp",
+ "fotoAlt": "Pastel con flores naranjas",
+ "burbujas": true,
+ "itinerario": [
+  [
+   "16:00",
+   "Llegada, inflables y juegos"
+  ],
+  [
+   "17:00",
+   "Show infantil"
+  ],
+  [
+   "18:00",
+   "Pastel"
+  ],
+  [
+   "18:30",
+   "Piñata"
+  ],
+  [
+   "19:00",
+   "Snack bar: marquesitas y esquites"
+  ]
+ ],
+ "lugar": "Jardín (ejemplo), poniente de Mérida, Yucatán",
+ "vestimenta": "Ropa cómoda: hay inflables. Trae gorra y bloqueador.",
+ "regalos": "",
+ "confirmarAntes": "27 de febrero de 2027",
+ "moderan": "Los papás de Mateo",
+ "muroTotal": 96,
+ "retos": [
+  "Foto en el inflable",
+  "Tu cara con el pastel",
+  "La piñata",
+  "Foto con Mateo"
+ ],
+ "posts": [
+  {
+   "autor": "Mamá de Leo",
+   "hace": "hace 5 min",
+   "foto": "../img/pastel.webp",
+   "likes": 19,
+   "texto": "¡Qué rico pastel!",
+   "comentarios": [
+    [
+     "Papá de Mateo",
+     "¡Gracias por venir!"
+    ]
+   ],
+   "color": "#ffe9a8"
+  },
+  {
+   "autor": "Abuela Rosa",
+   "hace": "hace 18 min",
+   "foto": "../img/papel-picado.webp",
+   "likes": 27,
+   "texto": "Todo listo para la piñata",
+   "reto": "La piñata",
+   "comentarios": [],
+   "color": "#febe99"
+  },
+  {
+   "autor": "Tía Pau",
+   "hace": "hace 30 min",
+   "foto": "../img/mesa.webp",
+   "likes": 12,
+   "comentarios": [],
+   "color": "#d9eeec"
+  }
+ ],
+ "canciones": [
+  [
+   "La vaca Lola",
+   "Canciones infantiles",
+   9
+  ],
+  [
+   "Baby Shark",
+   "Pinkfong",
+   8
+  ],
+  [
+   "Soy una taza",
+   "Cantajuego",
+   6
+  ],
+  [
+   "Las mañanitas",
+   "Tradicional",
+   4
+  ]
+ ]
+};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ a { color: inherit; }
 /* portada fija: el arco crece */
 .portada { position: relative; height: 100svh; background: var(--noche); overflow: hidden; color: var(--claro); }
 .arco { position: absolute; inset: 0; will-change: clip-path; clip-path: inset(17% 38% 14% 38% round 400px 400px 0px 0px); }
+@media (max-width: 699px) { .arco { clip-path: inset(20% 14% 16% 14% round 400px 400px 0px 0px); } }
 .arco video, .arco img { width: 100%; height: 100%; object-fit: cover; }
 .arco::after { content: ""; position: absolute; inset: 0; background: rgba(34, 20, 15, .25); }
 .portada__nombre { position: absolute; left: 50%; top: 50%; translate: -50% -58%; margin: 0; font: 300 clamp(96px, 21vw, 340px)/.8 var(--serif); letter-spacing: -.03em; white-space: nowrap; z-index: 2; pointer-events: none; }
@@ -231,14 +232,15 @@ footer { padding: 60px clamp(16px, 4vw, 48px) 28px; overflow: hidden; }
 
 	// 1. entrada: el nombre sube y el texto circular gira siempre
 	gsap.from('#nombre', {yPercent: 30, opacity: 0, duration: 1.4, ease: 'power3.out'});
-	const lado = window.innerWidth < 700 ? 18 : 38;
-	gsap.set('#arco', {clipPath: 'inset(17% ' + lado + '% 14% ' + lado + '% round 400px 400px 0px 0px)'});
-	gsap.from('#arco', {clipPath: 'inset(50% 50% 14% 50% round 400px 400px 0px 0px)', duration: 1.6, ease: 'power3.inOut'});
+	const movil = window.innerWidth < 700;
+	const arcoInicio = movil ? 'inset(20% 14% 16% 14% round 400px 400px 0px 0px)' : 'inset(17% 38% 14% 38% round 400px 400px 0px 0px)';
+	const arcoCerrado = movil ? 'inset(50% 50% 16% 50% round 400px 400px 0px 0px)' : 'inset(50% 50% 14% 50% round 400px 400px 0px 0px)';
+	gsap.fromTo('#arco', {clipPath: arcoCerrado}, {clipPath: arcoInicio, duration: 1.6, ease: 'power3.inOut'});
 	gsap.to('#circular', {rotate: 360, duration: 26, ease: 'none', repeat: -1});
 
 	// 2. la portada se queda fija mientras el arco crece hasta llenar la pantalla
 	const crece = gsap.timeline({scrollTrigger: {trigger: '.portada', start: 'top top', end: '+=160%', scrub: 0.8, pin: true}});
-	crece.to('#arco', {clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none'}, 0)
+	crece.fromTo('#arco', {clipPath: arcoInicio}, {clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none', immediateRender: false, overwrite: 'auto'}, 0)
 		.to('#nombre', {yPercent: -160, opacity: 0, ease: 'none'}, 0)
 		.to('#circular', {opacity: 0, scale: 0.6, ease: 'none'}, 0)
 		.to('#final', {opacity: 1, y: -20, ease: 'none'}, 0.6);

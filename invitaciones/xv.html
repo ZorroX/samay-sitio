@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valeria · Mis XV años · Demo Samay</title>
+<meta name="description" content="Demo de invitación y sitio del invitado de Samay Eventos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Caveat:wght@500&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-tema="xv">
+<a class="demo" href="../index.html">Demo Samay</a>
+<div class="intro" id="intro"><div style="display:grid;justify-items:center;gap:26px"><div class="intro__pila"></div><div class="intro__texto"><p style="font:500 40px/1 var(--mano);color:var(--acento);margin:0">Valeria</p><p>Mis XV años</p></div></div><button class="boton boton--borde" id="saltar" type="button" style="position:absolute;bottom:28px">Saltar</button></div>
+<div class="app">
+	<main>
+		<div class="pestana activa" id="invitacion"></div>
+		<div class="pestana" id="muro"></div>
+		<div class="pestana" id="musica"></div>
+	</main>
+</div>
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+	<button type="button" role="tab" data-va="invitacion" aria-selected="true"><span aria-hidden="true">✉</span>Invitación</button>
+	<button type="button" role="tab" data-va="muro" aria-selected="false"><span aria-hidden="true">▦</span>Muro</button>
+	<button type="button" role="tab" data-va="musica" aria-selected="false"><span aria-hidden="true">♫</span>Música</button>
+</nav>
+<script>window.EVENTO = {
+ "id": "xv-valeria",
+ "intro": "polaroid",
+ "fotosIntro": [
+  "../img/salon.webp",
+  "../img/pastel.webp",
+  "../img/velas.webp",
+  "../img/ramo.webp"
+ ],
+ "que": "Mis XV años",
+ "nombres": "Valeria",
+ "para": "Familia Pérez",
+ "pases": 4,
+ "mesa": 12,
+ "fecha": "2027-03-13T20:00:00-06:00",
+ "foto": "../img/salon.webp",
+ "fotoAlt": "Salón con mesas redondas y sillas doradas",
+ "burbujas": true,
+ "itinerario": [
+  [
+   "18:00",
+   "Misa de acción de gracias"
+  ],
+  [
+   "20:00",
+   "Recepción"
+  ],
+  [
+   "21:30",
+   "Vals con chambelanes"
+  ],
+  [
+   "22:00",
+   "Cena"
+  ],
+  [
+   "23:00",
+   "Baile y snack bar de marquesitas"
+  ]
+ ],
+ "lugar": "Salón (ejemplo), norte de Mérida, Yucatán",
+ "vestimenta": "Formal. El rosa es solo para la quinceañera.",
+ "regalos": "Lluvia de sobres el día de la fiesta.",
+ "confirmarAntes": "13 de febrero de 2027",
+ "moderan": "Valeria y su mamá",
+ "muroTotal": 208,
+ "retos": [
+  "Foto con la quinceañera",
+  "Tu mejor pose en la pista",
+  "Selfie con tu mesa",
+  "El chambelán más elegante"
+ ],
+ "posts": [
+  {
+   "autor": "Sofi",
+   "hace": "hace 2 min",
+   "foto": "../img/pastel.webp",
+   "likes": 56,
+   "texto": "¡El pastel!",
+   "comentarios": [
+    [
+     "Valeria",
+     "¡Ahhh me encanta!"
+    ]
+   ],
+   "color": "#febe99"
+  },
+  {
+   "autor": "Tío Jorge",
+   "hace": "hace 15 min",
+   "foto": "../img/velas.webp",
+   "likes": 22,
+   "texto": "Lista la mesa de los padrinos",
+   "comentarios": [],
+   "color": "#fedfbf"
+  },
+  {
+   "autor": "Andrea M.",
+   "hace": "hace 25 min",
+   "foto": "../img/papel-picado.webp",
+   "likes": 31,
+   "reto": "Tu mejor pose en la pista",
+   "comentarios": [
+    [
+     "Sofi",
+     "Jajaja qué buena"
+    ]
+   ],
+   "color": "#d9eeec"
+  }
+ ],
+ "canciones": [
+  [
+   "Tusa",
+   "Karol G",
+   18
+  ],
+  [
+   "La Chona",
+   "Los Tucanes de Tijuana",
+   14
+  ],
+  [
+   "Tiempo de vals",
+   "Chayanne",
+   11
+  ],
+  [
+   "Despechá",
+   "Rosalía",
+   8
+  ]
+ ]
+};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
