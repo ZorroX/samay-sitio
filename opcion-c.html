@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samay Eventos · Opción C · Banquete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+<style>
+/* Opción C, "Banquete": empieza de noche en cacao, con "Samay" enorme y el video dentro de un arco de hacienda que crece
+   hasta llenar la pantalla. Después crema, serif suave, títulos en mayúsculas que suben, galería de lado y un cotizador. */
+:root {
+	--noche: #22140f; --cacao: #4a2a1e; --crema: #f7efe6; --claro: #fff6ee; --durazno: #febe99; --terracota: #b84c2b; --cenote: #1f7a75; --gris: #7c6b62;
+	--serif: "Fraunces", Georgia, serif; --sans: "Montserrat", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--crema); color: var(--cacao); font: 400 16px/1.6 var(--sans); overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+.mono { display: inline-block; background: currentColor; -webkit-mask: url("img/sm-mascara.png") center / contain no-repeat; mask: url("img/sm-mascara.png") center / contain no-repeat; aspect-ratio: 468 / 354; }
+.etiqueta { font: 600 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.pildora { display: inline-flex; align-items: center; gap: 8px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 18px; font: 500 13px var(--sans); text-decoration: none; transition: background .3s, color .3s; }
+.pildora:hover { background: var(--cacao); color: var(--claro); border-color: var(--cacao); }
+
+.barra { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 4vw, 48px); color: var(--claro); mix-blend-mode: difference; }
+.barra__nombre { font: 400 22px/1 var(--serif); text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.barra__nombre .mono { width: 36px; }
+.barra nav { display: flex; gap: 22px; align-items: center; font: 500 13px var(--sans); }
+.barra nav a { text-decoration: none; }
+@media (max-width: 760px) { .barra nav a:not(.pildora) { display: none; } }
+
+/* portada fija: el arco crece */
+.portada { position: relative; height: 100svh; background: var(--noche); overflow: hidden; color: var(--claro); }
+.arco { position: absolute; inset: 0; will-change: clip-path; clip-path: inset(17% 38% 14% 38% round 400px 400px 0px 0px); }
+.arco video, .arco img { width: 100%; height: 100%; object-fit: cover; }
+.arco::after { content: ""; position: absolute; inset: 0; background: rgba(34, 20, 15, .25); }
+.portada__nombre { position: absolute; left: 50%; top: 50%; translate: -50% -58%; margin: 0; font: 300 clamp(96px, 21vw, 340px)/.8 var(--serif); letter-spacing: -.03em; white-space: nowrap; z-index: 2; pointer-events: none; }
+.portada__nombre sup { font-size: .12em; vertical-align: top; position: relative; top: .5em; }
+.circular { position: absolute; left: 50%; top: 77%; width: clamp(200px, 22vw, 320px); translate: -50% -50%; z-index: 2; color: var(--durazno); }
+.circular text { font: 500 13px var(--sans); letter-spacing: .32em; text-transform: uppercase; fill: currentColor; }
+.portada__final { position: absolute; inset: auto 0 10vh; text-align: center; z-index: 3; opacity: 0; }
+.portada__final p { font: italic 300 clamp(28px, 4vw, 56px)/1.1 var(--serif); margin: 0; }
+
+/* manifiesto */
+.manifiesto { padding: clamp(110px, 14vw, 200px) clamp(16px, 6vw, 96px); }
+.manifiesto p { font: 300 clamp(30px, 3.9vw, 58px)/1.18 var(--serif); margin: 0; max-width: 24ch; }
+.manifiesto p span { color: rgba(74, 42, 30, .16); transition: color .2s; }
+
+/* títulos que suben */
+.servimos { padding: 0 clamp(16px, 6vw, 96px) clamp(80px, 10vw, 140px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; border-top: 1px solid rgba(74, 42, 30, .2); padding-top: 28px; margin-inline: clamp(16px, 6vw, 96px); padding-left: 0; padding-right: 0; }
+.servimos h2 { font: 300 clamp(56px, 9vw, 150px)/.9 var(--serif); text-transform: uppercase; margin: 18px 0 0; letter-spacing: -.02em; }
+.servimos h2 .linea { display: block; overflow: hidden; }
+.servimos h2 .linea > span { display: inline-block; }
+.servimos p { max-width: 38ch; color: var(--gris); margin: 0 0 22px; }
+@media (max-width: 860px) { .servimos { grid-template-columns: minmax(0, 1fr); } }
+
+/* galería de lado */
+.galeria { position: relative; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.galeria__pista { display: flex; gap: 20px; padding-left: clamp(16px, 6vw, 96px); width: max-content; }
+.galeria figure { margin: 0; flex: none; }
+.galeria img { height: 52svh; width: auto; aspect-ratio: var(--r, 4 / 5); object-fit: cover; border-radius: 6px; }
+.galeria figure.ancha img { --r: 16 / 10; }
+.galeria figcaption { font: 300 30px/1 var(--serif); padding-top: 16px; }
+.galeria__barra { display: flex; gap: 10px; margin: 28px clamp(16px, 6vw, 96px) 0; justify-content: flex-end; }
+.galeria__barra span { width: 48px; height: 2px; background: rgba(74, 42, 30, .2); position: relative; overflow: hidden; }
+.galeria__barra span i { position: absolute; inset: 0; background: var(--cacao); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 820px) { .galeria { height: auto; padding: 60px 0; } .galeria__pista { flex-direction: column; width: auto; padding-right: 16px; } .galeria img { width: 100%; height: auto; } .galeria__barra { display: none; } }
+
+/* lista con foto fija */
+.carta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(60px, 8vw, 120px) clamp(16px, 6vw, 96px); }
+.carta__item { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgba(74, 42, 30, .2); }
+.carta__item small { font: 500 13px var(--sans); color: var(--terracota); }
+.carta__item h3 { font: 300 clamp(44px, 5.5vw, 88px)/.95 var(--serif); text-transform: uppercase; margin: 8px 0 18px; letter-spacing: -.01em; }
+.carta__item p { max-width: 40ch; color: var(--gris); margin: 0 0 22px; }
+.carta__foto { position: sticky; top: 14svh; height: 72svh; border-radius: 10px; overflow: hidden; }
+.carta__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .7s, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.carta__foto img.activa { opacity: 1; transform: scale(1); }
+@media (max-width: 820px) { .carta { grid-template-columns: minmax(0, 1fr); } .carta__foto { display: none; } .carta__item { min-height: auto; padding: 40px 0; } }
+
+/* cotizador */
+.cotizador { background: var(--noche); color: var(--claro); padding: clamp(90px, 11vw, 160px) clamp(16px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.cotizador h2 { font: 300 clamp(48px, 6.5vw, 104px)/.95 var(--serif); margin: 0 0 18px; }
+.cotizador > div > p { color: rgba(255, 246, 238, .7); max-width: 40ch; }
+.panel { background: rgba(255, 246, 238, .06); border: 1px solid rgba(255, 246, 238, .15); border-radius: 18px; padding: clamp(22px, 3vw, 36px); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 26px; }
+.chips button { background: none; border: 1px solid rgba(255, 246, 238, .35); color: var(--claro); border-radius: 999px; padding: 9px 16px; font: 500 13px var(--sans); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--durazno); border-color: var(--durazno); color: var(--noche); }
+.panel label { display: flex; justify-content: space-between; font: 500 13px var(--sans); }
+.panel input[type=range] { width: 100%; accent-color: var(--durazno); margin: 12px 0 26px; }
+.precio { font: 300 clamp(48px, 6vw, 84px)/1 var(--serif); color: var(--durazno); margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
+.panel small { color: rgba(255, 246, 238, .6); display: block; margin-bottom: 22px; }
+.panel .pildora { color: var(--claro); }
+.panel .pildora:hover { background: var(--claro); color: var(--noche); }
+@media (max-width: 860px) { .cotizador { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding: 60px clamp(16px, 4vw, 48px) 28px; overflow: hidden; }
+.pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gris); margin-bottom: 20px; }
+.pie__nombre { font: 300 26vw/.8 var(--serif); letter-spacing: -.04em; margin: 0; white-space: nowrap; color: var(--cacao); }
+.pie__nombre span { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .arco { clip-path: none; } .portada__nombre, .circular { display: none; } .portada__final { opacity: 1; } .manifiesto p span { color: inherit; } .carta__foto img:first-child { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+	<a class="barra__nombre" href="#top"><span class="mono" aria-hidden="true"></span>Samay</a>
+	<nav aria-label="Principal">
+		<a href="#eventos">Eventos</a>
+		<a href="#servicios">Servicios</a>
+		<a class="pildora" href="#cotiza">Cotiza tu evento</a>
+	</nav>
+</header>
+
+<main id="top">
+	<section class="portada" aria-labelledby="nombre">
+		<div class="arco" id="arco">
+			<video autoplay muted loop playsinline poster="img/video-12-5.jpg" aria-hidden="true"><source src="video/ambiente.mp4" type="video/mp4"></video>
+		</div>
+		<h1 class="portada__nombre" id="nombre">Samay<sup>®</sup></h1>
+		<svg class="circular" viewBox="0 0 200 200" aria-hidden="true" id="circular">
+			<defs><path id="circulo-texto" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+			<text><textPath href="#circulo-texto">Eventos en Mérida · Tú solo vive el momento ·</textPath></text>
+		</svg>
+		<div class="portada__final" id="final"><p>Tú solo vive el momento</p></div>
+	</section>
+
+	<section class="manifiesto" aria-label="Quiénes somos">
+		<p data-llena>Somos Samay, una casa de eventos en Mérida. Armamos bodas, XV años, bautizos y fiestas con proveedores de aquí, con precio exacto antes de apartar y un solo contrato. Nosotros resolvemos todo para que tú solo vivas el momento.</p>
+	</section>
+
+	<section class="servimos" id="eventos" aria-labelledby="servimos-h">
+		<div>
+			<p class="etiqueta">Eventos</p>
+			<h2 id="servimos-h"><span class="linea"><span>Armamos</span></span><span class="linea"><span>tu evento</span></span><span class="linea"><span>en Mérida</span></span></h2>
+		</div>
+		<div>
+			<p>De una comida de bautizo para 60 a una boda en hacienda para 300: el mismo cuidado, el mismo contrato y el precio a la vista desde el principio.</p>
+			<a class="pildora" href="#cotiza">Cotiza tu evento</a>
+		</div>
+	</section>
+
+	<section class="galeria" aria-label="Galería de eventos">
+		<div class="galeria__pista" id="pista">
+			<figure><img src="img/anillos.webp" alt="Manos que colocan un anillo de boda"><figcaption>Bodas</figcaption></figure>
+			<figure class="ancha"><img src="img/video-14-2.jpg" alt="Jardín con mesas redondas y luces de noche"><figcaption>Bodas en hacienda</figcaption></figure>
+			<figure><img src="img/salon.webp" alt="Salón con mesas redondas"><figcaption>XV años</figcaption></figure>
+			<figure><img src="img/pastel.webp" alt="Pastel con rosas naranjas"><figcaption>Pasteles y postres</figcaption></figure>
+			<figure class="ancha"><img src="img/papel-picado.webp" alt="Papel picado de noche"><figcaption>Fiestas</figcaption></figure>
+			<figure><img src="img/mesa.webp" alt="Mesa puesta con vajilla de flores"><figcaption>Bautizos y comuniones</figcaption></figure>
+			<figure class="ancha"><img src="img/video-10-5.jpg" alt="Invitados cenando en un jardín"><figcaption>Empresas y posadas</figcaption></figure>
+		</div>
+		<div class="galeria__barra" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+	</section>
+
+	<section class="carta" id="servicios" aria-label="Servicios">
+		<div>
+			<div class="carta__item" data-foto="0"><small>01.</small><h3>Banquete yucateco</h3><p>Botanas yucatecas, cochinita, relleno negro o tres tiempos, con el precio por persona que firmó cada proveedor.</p><a class="pildora" href="#cotiza">Cotiza tu evento</a></div>
+			<div class="carta__item" data-foto="1"><small>02.</small><h3>Snack bar</h3><p>Marquesitas, esquites y mesa de dulces para la madrugada, cuando la pista sigue llena.</p></div>
+			<div class="carta__item" data-foto="2"><small>03.</small><h3>Montaje y flores</h3><p>Hacienda, jardín, salón o tu casa: mobiliario, carpa, flores y luces, con plan B si llueve.</p></div>
+			<div class="carta__item" data-foto="3"><small>04.</small><h3>Invitaciones y muro</h3><p>Una invitación por invitado con su nombre y sus pases, y un muro privado para las fotos de la noche.</p></div>
+		</div>
+		<div class="carta__foto" aria-hidden="true">
+			<img src="img/cochinita.webp" alt="" class="activa"><img src="img/velas.webp" alt=""><img src="img/mesa-jardin.webp" alt=""><img src="img/ramo.webp" alt="">
+		</div>
+	</section>
+
+	<section class="cotizador" id="cotiza" aria-labelledby="cot-h">
+		<div>
+			<p class="etiqueta" style="color:var(--durazno)">Cotizador</p>
+			<h2 id="cot-h">Tu precio, antes de apartar</h2>
+			<p>Elige qué celebras y para cuántos. El precio real sale de las tarifas firmadas por cada proveedor, con IVA y un solo contrato.</p>
+		</div>
+		<div class="panel">
+			<span class="etiqueta">Qué celebras</span>
+			<div class="chips" id="chips">
+				<button type="button" data-tarifa="1050" aria-pressed="false">Boda</button>
+				<button type="button" data-tarifa="920" aria-pressed="true">XV años</button>
+				<button type="button" data-tarifa="640" aria-pressed="false">Bautizo</button>
+				<button type="button" data-tarifa="560" aria-pressed="false">Fiesta</button>
+				<button type="button" data-tarifa="780" aria-pressed="false">Empresa</button>
+			</div>
+			<label for="invitados"><span>Invitados</span><span id="inv-num">180</span></label>
+			<input type="range" id="invitados" min="40" max="400" step="10" value="180">
+			<span class="etiqueta">Desde</span>
+			<p class="precio" id="precio">$165,600</p>
+			<small>Precios de ejemplo, paquete Esencial con IVA.</small>
+			<a class="pildora" href="mailto:hola@samay.example">Cotiza tu evento</a>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="pie__fila"><span>Samay Eventos · Mérida, Yucatán</span><span>Fotos provisionales: Wikimedia Commons (CC) y cuadros del video de Samay hecho con IA.</span></div>
+	<p class="pie__nombre" aria-hidden="true" id="pie"><span>S</span><span>a</span><span>m</span><span>a</span><span>y</span></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+	// cotizador (funciona siempre)
+	const fmt = new Intl.NumberFormat('es-MX', {style: 'currency', currency: 'MXN', maximumFractionDigits: 0});
+	const chips = document.getElementById('chips'), rango = document.getElementById('invitados'), num = document.getElementById('inv-num'), precio = document.getElementById('precio');
+	let actual = 165600;
+	const calcular = () => {
+		const t = Number(chips.querySelector('[aria-pressed="true"]').dataset.tarifa), n = Number(rango.value);
+		num.textContent = n;
+		const meta = t * n;
+		if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const o = {v: actual}; gsap.to(o, {v: meta, duration: 0.6, ease: 'power2.out', onUpdate: () => { precio.textContent = fmt.format(o.v); }}); } else precio.textContent = fmt.format(meta);
+		actual = meta;
+	};
+	chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); calcular(); });
+	rango.addEventListener('input', calcular);
+	// palabras del manifiesto
+	const m = document.querySelector('[data-llena]');
+	m.innerHTML = m.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' ');
+
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) return;
+	gsap.registerPlugin(ScrollTrigger);
+	if (window.Lenis) {
+		const lenis = new Lenis({lerp: 0.08});
+		lenis.on('scroll', ScrollTrigger.update);
+		gsap.ticker.add((t) => lenis.raf(t * 1000));
+		gsap.ticker.lagSmoothing(0);
+		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const d = document.querySelector(a.getAttribute('href')); if (d) { e.preventDefault(); lenis.scrollTo(d); } }));
+	}
+
+	// 1. entrada: el nombre sube y el texto circular gira siempre
+	gsap.from('#nombre', {yPercent: 30, opacity: 0, duration: 1.4, ease: 'power3.out'});
+	const lado = window.innerWidth < 700 ? 18 : 38;
+	gsap.set('#arco', {clipPath: 'inset(17% ' + lado + '% 14% ' + lado + '% round 400px 400px 0px 0px)'});
+	gsap.from('#arco', {clipPath: 'inset(50% 50% 14% 50% round 400px 400px 0px 0px)', duration: 1.6, ease: 'power3.inOut'});
+	gsap.to('#circular', {rotate: 360, duration: 26, ease: 'none', repeat: -1});
+
+	// 2. la portada se queda fija mientras el arco crece hasta llenar la pantalla
+	const crece = gsap.timeline({scrollTrigger: {trigger: '.portada', start: 'top top', end: '+=160%', scrub: 0.8, pin: true}});
+	crece.to('#arco', {clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none'}, 0)
+		.to('#nombre', {yPercent: -160, opacity: 0, ease: 'none'}, 0)
+		.to('#circular', {opacity: 0, scale: 0.6, ease: 'none'}, 0)
+		.to('#final', {opacity: 1, y: -20, ease: 'none'}, 0.6);
+
+	// 3. el manifiesto se llena palabra por palabra
+	gsap.to('[data-llena] span', {color: '#4a2a1e', stagger: 0.05, ease: 'none', scrollTrigger: {trigger: '.manifiesto', start: 'top 70%', end: 'bottom 60%', scrub: true}});
+
+	// 4. las mayúsculas suben desde su línea
+	gsap.from('.servimos h2 .linea > span', {yPercent: 110, stagger: 0.12, duration: 1.1, ease: 'power4.out', scrollTrigger: {trigger: '.servimos', start: 'top 75%'}});
+
+	// 5. galería de lado (escritorio) con su barra de avance
+	gsap.matchMedia().add('(min-width: 821px)', () => {
+		const pista = document.getElementById('pista');
+		const distancia = () => pista.scrollWidth - window.innerWidth + 96;
+		const marcas = gsap.utils.toArray('.galeria__barra i');
+		gsap.to(pista, {x: () => -distancia(), ease: 'none', scrollTrigger: {trigger: '.galeria', start: 'top top', end: () => '+=' + distancia(), scrub: 0.6, pin: true, invalidateOnRefresh: true,
+			onUpdate: (st) => marcas.forEach((mk, i) => gsap.set(mk, {scaleX: gsap.utils.clamp(0, 1, st.progress * marcas.length - i)}))}});
+	});
+
+	// 6. la foto fija cambia con cada servicio
+	const fotos = document.querySelectorAll('.carta__foto img');
+	document.querySelectorAll('.carta__item').forEach((it) => {
+		ScrollTrigger.create({trigger: it, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => { if (s.isActive) fotos.forEach((f, i) => f.classList.toggle('activa', i === Number(it.dataset.foto))); }});
+		gsap.from(it.querySelector('h3'), {yPercent: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: it, start: 'top 75%'}});
+	});
+
+	// 7. el nombre gigante del pie entra letra por letra
+	gsap.from('#pie span', {yPercent: 100, stagger: 0.08, duration: 1.2, ease: 'power4.out', scrollTrigger: {trigger: 'footer', start: 'top 85%'}});
+	gsap.from('.panel', {y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: '.cotizador', start: 'top 70%'}});
+})();
+</script>
+</body>
+</html>

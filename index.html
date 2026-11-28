@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samay Eventos · 3 opciones del sitio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root { --claro: #fedfbf; --durazno: #febe99; --crema: #fff6ee; --cacao: #4a2a1e; --terracota: #b84c2b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--crema); color: var(--cacao); font: 400 16px/1.6 "Montserrat", "Segoe UI", sans-serif; }
+.envoltura { max-width: 1120px; margin: 0 auto; padding: 56px 16px 72px; }
+.mono { display: inline-block; width: 70px; aspect-ratio: 468 / 354; background: var(--cacao); -webkit-mask: url("img/sm-mascara.png") center / contain no-repeat; mask: url("img/sm-mascara.png") center / contain no-repeat; }
+h1 { font: 300 clamp(40px, 6vw, 72px)/1 "Fraunces", Georgia, serif; margin: 16px 0 10px; }
+.intro { max-width: 60ch; color: #7c6b62; margin: 0 0 40px; }
+.opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.opcion { text-decoration: none; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #f1d6c2; transition: transform .3s; display: flex; flex-direction: column; }
+.opcion:hover { transform: translateY(-4px); }
+.opcion img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.opcion div { padding: 18px 20px 22px; }
+.opcion small { font: 600 11px "Montserrat"; letter-spacing: .2em; text-transform: uppercase; color: var(--terracota); }
+.opcion h2 { font: 300 32px/1.05 "Fraunces", Georgia, serif; margin: 6px 0 8px; }
+.opcion p { margin: 0; font-size: 14px; color: #7c6b62; }
+@media (max-width: 860px) { .opciones { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="envoltura">
+	<span class="mono" aria-hidden="true"></span>
+	<h1>Tres opciones para el sitio de Samay</h1>
+	<p class="intro">Las tres usan la marca de Samay (durazno, cacao, terracota y el monograma) y animaciones tomadas como inspiración de tres sitios de referencia. Ábrelas en computadora para ver todo el movimiento; también se adaptan al celular.</p>
+	<div class="opciones">
+		<a class="opcion" href="opcion-a.html"><img src="img/ramo.webp" alt=""><div><small>Opción A</small><h2>Álbum</h2><p>Fondo durazno, pila de polaroids que se baraja al entrar, monograma que se escribe, círculos que flotan y capítulos por evento. Inspirada en Marie Guillaume.</p></div></a>
+		<a class="opcion" href="opcion-b.html"><img src="img/video-12-5.jpg" alt=""><div><small>Opción B</small><h2>Editorial</h2><p>Crema y serif grande: tres fotos llegan y la del centro se abre con el video de fondo, texto que se llena al leerlo y el video de presentación. Inspirada en The Bridal Planner.</p></div></a>
+		<a class="opcion" href="opcion-c.html"><img src="img/video-15-4.jpg" alt=""><div><small>Opción C</small><h2>Banquete</h2><p>De noche en cacao: "Samay" enorme y el video dentro de un arco de hacienda que crece; galería de lado, servicios con foto fija y cotizador. Inspirada en Marquet.</p></div></a>
+	</div>
+</div>
+</body>
+</html>

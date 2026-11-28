@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samay Eventos · Opción B · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+<style>
+/* Opción B, "Editorial": una revista de bodas sobre crema. Tres fotos llegan y la del centro se abre en la portada con el
+   video de fondo; serif grande y angosta; secciones oscuras en cacao sobre fotos apagadas; acento durazno. */
+:root {
+	--crema: #fff6ee; --hueso: #f3ebe3; --durazno: #febe99; --cacao: #4a2a1e; --noche: #2a1a13; --terracota: #b84c2b; --gris: #7a6a62;
+	--serif: "Instrument Serif", Georgia, serif; --sans: "Montserrat", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--crema); color: var(--cacao); font: 400 16px/1.6 var(--sans); overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+.mono { display: inline-block; background: currentColor; -webkit-mask: url("img/sm-mascara.png") center / contain no-repeat; mask: url("img/sm-mascara.png") center / contain no-repeat; aspect-ratio: 468 / 354; }
+.etiqueta { font: 600 11px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+.enlace { display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+.enlace span { transition: transform .25s; } .enlace:hover span { transform: translate(3px, -3px); }
+
+/* barra */
+.barra { position: fixed; inset: 0 0 auto; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px clamp(16px, 4vw, 48px); color: #fff; transition: background .4s, color .4s; }
+.barra.es-clara { background: var(--crema); color: var(--cacao); box-shadow: 0 1px 0 rgba(74, 42, 30, .12); }
+.barra .mono { width: 50px; }
+.barra__centro { text-align: center; }
+.barra__der { justify-self: end; display: flex; gap: 22px; align-items: center; font-size: 13px; font-weight: 500; }
+.barra__der a { text-decoration: none; }
+.pildora { border: 1px solid currentColor; border-radius: 999px; padding: 10px 18px; }
+@media (max-width: 760px) { .barra__centro, .barra__der a:not(.pildora) { display: none; } .barra { grid-template-columns: 1fr auto; } }
+
+/* intro + portada */
+.portada { position: relative; height: 100svh; overflow: hidden; background: var(--crema); }
+.portada__medio { position: absolute; inset: 0; will-change: clip-path; }
+.portada__medio video, .portada__medio img { width: 100%; height: 100%; object-fit: cover; }
+.portada__medio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 26, 19, .45), rgba(42, 26, 19, .15) 40%, rgba(42, 26, 19, .55)); }
+.tarjeta { position: absolute; width: clamp(160px, 18vw, 260px); aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 20px 40px rgba(42, 26, 19, .25); z-index: 2; }
+.portada__marca { position: absolute; top: 22vh; left: 50%; translate: -50% 0; z-index: 3; text-align: center; color: var(--cacao); }
+.portada__texto { position: absolute; inset: auto 0 9vh; z-index: 3; text-align: center; color: #fff; padding: 0 16px; }
+.portada h1 { font: 400 clamp(56px, 10vw, 156px)/.92 var(--serif); letter-spacing: -.02em; margin: 0; }
+.portada h1 .linea { display: block; overflow: hidden; padding-bottom: .06em; }
+.portada h1 .linea > span { display: inline-block; }
+.portada__sub { font: italic 400 clamp(22px, 2.6vw, 34px)/1.2 var(--serif); color: var(--durazno); margin: 10px 0 0; }
+
+/* cita */
+.cita { padding: clamp(100px, 14vw, 200px) clamp(16px, 8vw, 140px); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+.cita p.grande { font: 400 clamp(34px, 4.6vw, 68px)/1.08 var(--serif); margin: 0; letter-spacing: -.01em; }
+.cita p.grande span { opacity: .16; }
+@media (max-width: 820px) { .cita { grid-template-columns: minmax(0, 1fr); } }
+
+/* eventos */
+.eventos { padding: 0 clamp(16px, 4vw, 48px) clamp(100px, 12vw, 180px); }
+.eventos__cabeza { display: flex; justify-content: space-between; align-items: end; gap: 24px; border-top: 1px solid rgba(74, 42, 30, .25); padding-top: 24px; margin-bottom: 40px; }
+.eventos h2, .porque h2, .conocenos h2, .contacto h2 { font: 400 clamp(44px, 6vw, 92px)/1 var(--serif); margin: 0; letter-spacing: -.015em; }
+.eventos__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
+.evento { text-decoration: none; }
+.evento__foto { overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 3; }
+.evento__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.evento:hover .evento__foto img { transform: scale(1.04); }
+.evento__pie { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; }
+.evento__pie b { font: 400 30px/1.1 var(--serif); }
+.evento__pie span { color: var(--gris); font-size: 14px; text-align: right; }
+@media (max-width: 700px) { .eventos__rejilla { grid-template-columns: minmax(0, 1fr); } }
+
+/* lo que hacemos */
+.hacemos { position: relative; color: var(--crema); padding: clamp(100px, 12vw, 180px) clamp(16px, 4vw, 48px); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; }
+.hacemos__fondo { position: absolute; inset: -10% 0; z-index: 0; }
+.hacemos__fondo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.45) contrast(1.05); }
+.hacemos__fondo::after { content: ""; position: absolute; inset: 0; background: rgba(42, 26, 19, .55); }
+.hacemos > *:not(.hacemos__fondo) { position: relative; z-index: 1; }
+.hacemos h2 { font: 400 clamp(52px, 7vw, 110px)/.95 var(--serif); margin: 0; }
+.hacemos__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; align-content: start; }
+.hacemos__lista div { border-top: 1px solid rgba(255, 246, 238, .3); padding-top: 16px; }
+.hacemos__lista small { color: var(--durazno); font: 600 12px var(--sans); letter-spacing: .15em; }
+.hacemos__lista b { display: block; font: 400 26px/1.15 var(--serif); margin: 6px 0; }
+.hacemos__lista p { margin: 0; font-size: 14px; opacity: .85; }
+@media (max-width: 900px) { .hacemos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .hacemos__lista { grid-template-columns: minmax(0, 1fr); } }
+
+/* por qué */
+.porque { padding: clamp(100px, 12vw, 180px) clamp(16px, 4vw, 48px); text-align: center; background: var(--hueso); }
+.porque > p { max-width: 52ch; margin: 18px auto 48px; color: var(--gris); }
+.porque__fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.dato { background: var(--crema); border-radius: 16px; padding: 22px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+.dato b { font: 400 64px/1 var(--serif); color: var(--terracota); }
+.dato span { font-size: 14px; }
+.dato--foto { padding: 0; overflow: hidden; }
+.dato--foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .porque__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* conócenos */
+.conocenos { padding: clamp(100px, 12vw, 180px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.conocenos p { color: var(--gris); max-width: 40ch; }
+.reproductor { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--noche); }
+.reproductor video { width: 100%; height: 100%; object-fit: cover; }
+.reproductor button { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--crema); color: var(--cacao); font: 600 13px var(--sans); cursor: pointer; transition: transform .3s; }
+.reproductor button:hover { transform: scale(1.08); }
+.reproductor .aviso { position: absolute; left: 14px; bottom: 12px; background: rgba(42, 26, 19, .6); color: var(--crema); border-radius: 999px; padding: 4px 10px; font-size: 11px; }
+@media (max-width: 900px) { .conocenos { grid-template-columns: minmax(0, 1fr); } }
+
+/* banda */
+.banda { position: relative; height: 90svh; overflow: hidden; display: grid; place-items: center; text-align: center; color: #fff; }
+.banda img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; filter: grayscale(.6) brightness(.55); }
+.banda div { position: relative; padding: 0 16px; }
+.banda h2 { font: 400 clamp(48px, 7.5vw, 120px)/.95 var(--serif); margin: 0 0 32px; }
+
+/* contacto */
+.contacto { padding: clamp(100px, 12vw, 160px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.contacto form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.contacto label { display: grid; gap: 6px; font: 600 11px var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.contacto input { border: 0; border-bottom: 1px solid rgba(74, 42, 30, .4); background: transparent; padding: 10px 0; font: 400 18px var(--sans); color: var(--cacao); }
+.contacto button { grid-column: 1 / -1; justify-self: start; background: var(--cacao); color: var(--crema); border: 0; border-radius: 999px; padding: 16px 28px; font: 600 14px var(--sans); cursor: pointer; }
+@media (max-width: 820px) { .contacto, .contacto form { grid-template-columns: minmax(0, 1fr); } }
+footer { border-top: 1px solid rgba(74, 42, 30, .2); padding: 32px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gris); }
+footer .mono { width: 40px; color: var(--cacao); }
+@media (prefers-reduced-motion: reduce) { .tarjeta, .portada__marca { display: none; } .cita p.grande span { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra">
+	<a href="#top" aria-label="Samay Eventos, inicio"><span class="mono" aria-hidden="true"></span></a>
+	<span class="barra__centro etiqueta">Mérida, Yucatán</span>
+	<nav class="barra__der" aria-label="Principal">
+		<a href="#eventos">Eventos</a>
+		<a href="#hacemos">Servicios</a>
+		<a href="#conocenos">Conócenos</a>
+		<a class="pildora" href="#cotiza">Cotiza tu evento</a>
+	</nav>
+</header>
+
+<main id="top">
+	<section class="portada" aria-labelledby="titulo">
+		<div class="portada__marca etiqueta" aria-hidden="true">Samay Eventos<br><span style="font-weight:500;letter-spacing:.1em;text-transform:none">Eventos en Mérida, Yucatán</span></div>
+		<img class="tarjeta" id="t1" src="img/velas.webp" alt="" style="left:18%;top:52%">
+		<img class="tarjeta" id="t2" src="img/mesa-jardin.webp" alt="" style="right:18%;top:48%">
+		<div class="portada__medio" id="medio">
+			<video autoplay muted loop playsinline poster="img/video-12-5.jpg" aria-hidden="true"><source src="video/ambiente.mp4" type="video/mp4"></video>
+		</div>
+		<div class="portada__texto">
+			<h1 id="titulo"><span class="linea"><span>Tú solo vive</span></span><span class="linea"><span>el momento</span></span></h1>
+			<p class="portada__sub">Eventos en Mérida, Yucatán</p>
+		</div>
+	</section>
+
+	<section class="cita" aria-label="Samay Eventos">
+		<p class="etiqueta">Samay Eventos</p>
+		<p class="grande" data-llena>Nosotros resolvemos todo: el lugar, el banquete, la música y las invitaciones. Tú eliges el paquete, ves el precio exacto antes de apartar y firmas un solo contrato.</p>
+	</section>
+
+	<section class="eventos" id="eventos" aria-labelledby="eventos-h">
+		<div class="eventos__cabeza">
+			<h2 id="eventos-h">Eventos que organizamos</h2>
+			<a class="enlace" href="#cotiza">Cotiza tu evento <span>↗</span></a>
+		</div>
+		<div class="eventos__rejilla">
+			<a class="evento" href="#cotiza"><div class="evento__foto"><img src="img/anillos.webp" alt="Manos que colocan un anillo de boda"></div><div class="evento__pie"><b>Bodas</b><span>Hacienda, jardín o salón</span></div></a>
+			<a class="evento" href="#cotiza"><div class="evento__foto"><img src="img/salon.webp" alt="Salón con mesas redondas"></div><div class="evento__pie"><b>XV años</b><span>Vals, DJ y snack bar</span></div></a>
+			<a class="evento" href="#cotiza"><div class="evento__foto"><img src="img/mesa.webp" alt="Mesa puesta con vajilla de flores"></div><div class="evento__pie"><b>Bautizos y comuniones</b><span>Comida de mediodía</span></div></a>
+			<a class="evento" href="#cotiza"><div class="evento__foto"><img src="img/papel-picado.webp" alt="Papel picado de noche"></div><div class="evento__pie"><b>Fiestas y empresas</b><span>Posadas, cumpleaños, cenas</span></div></a>
+		</div>
+	</section>
+
+	<section class="hacemos" id="hacemos" aria-labelledby="hacemos-h">
+		<div class="hacemos__fondo" data-paralaje><img src="img/video-10-5.jpg" alt=""></div>
+		<h2 id="hacemos-h">Lo que hacemos</h2>
+		<div class="hacemos__lista" data-lista>
+			<div><small>01</small><b>Cotización con precio exacto</b><p>Las tarifas firmadas de cada proveedor, con IVA, sin cargos al final.</p></div>
+			<div><small>02</small><b>Proveedores de Mérida</b><p>Banquete yucateco, snack bar, DJ, foto, globos y mobiliario.</p></div>
+			<div><small>03</small><b>Un solo contrato</b><p>Apartas con un anticipo por transferencia y Samay coordina a todos.</p></div>
+			<div><small>04</small><b>Invitaciones</b><p>Una por invitado, con su nombre, sus pases y el botón para confirmar.</p></div>
+			<div><small>05</small><b>Sitio del evento</b><p>Itinerario, mesa, avisos y muro de fotos privado para tus invitados.</p></div>
+			<div><small>06</small><b>Coordinación el día</b><p>El cronograma en manos de cada proveedor, para que tú no cargues nada.</p></div>
+		</div>
+	</section>
+
+	<section class="porque" aria-labelledby="porque-h">
+		<h2 id="porque-h">Por qué con Samay</h2>
+		<p>Tres cosas que no cambian, organices una boda de 300 o un bautizo de 60.</p>
+		<div class="porque__fila" data-datos>
+			<div class="dato"><b>3</b><span>paquetes por evento: Esencial, Completo y Lujo</span></div>
+			<div class="dato"><b>1</b><span>solo contrato: Samay responde por cada proveedor</span></div>
+			<div class="dato"><b>IVA</b><span>incluido en el precio que ves; nada se suma al final</span></div>
+			<div class="dato dato--foto"><img src="img/cochinita.webp" alt="Cochinita pibil en plato de barro"></div>
+		</div>
+	</section>
+
+	<section class="conocenos" id="conocenos" aria-labelledby="conocenos-h">
+		<div>
+			<p class="etiqueta">Conócenos</p>
+			<h2 id="conocenos-h">Samay en 20 segundos</h2>
+			<p>Eventos sociales y corporativos en Mérida. Nosotros resolvemos todo para que tú solo vivas el momento.</p>
+		</div>
+		<div class="reproductor">
+			<video id="presentacion" preload="none" poster="img/video-poster.jpg" playsinline><source src="video/presentacion.mp4" type="video/mp4"></video>
+			<button type="button" id="play" aria-label="Reproducir el video de presentación">Ver</button>
+			<span class="aviso">Video hecho con IA</span>
+		</div>
+	</section>
+
+	<section class="banda" aria-labelledby="banda-h">
+		<img src="img/video-15-4.jpg" alt="" data-banda>
+		<div>
+			<h2 id="banda-h">Tu evento en Mérida empieza con una cotización</h2>
+			<a class="enlace" href="#cotiza">Cotiza tu evento <span>↗</span></a>
+		</div>
+	</section>
+
+	<section class="contacto" id="cotiza" aria-labelledby="contacto-h">
+		<div>
+			<h2 id="contacto-h">Cotiza tu evento</h2>
+			<p style="color:var(--gris);max-width:36ch">Te mandamos el paquete con el precio exacto de cada proveedor.</p>
+		</div>
+		<form action="mailto:hola@samay.example" method="post" enctype="text/plain">
+			<label for="b-evento">Qué celebras<input id="b-evento" name="evento" required></label>
+			<label for="b-fecha">Fecha<input id="b-fecha" name="fecha" required></label>
+			<label for="b-inv">Invitados<input id="b-inv" name="invitados" inputmode="numeric" required></label>
+			<label for="b-correo">Correo<input id="b-correo" name="correo" type="email" required></label>
+			<button type="submit">Cotiza tu evento</button>
+		</form>
+	</section>
+</main>
+
+<footer>
+	<span class="mono" aria-hidden="true"></span>
+	<span>Samay Eventos · Mérida, Yucatán</span>
+	<span>Fotos provisionales: Wikimedia Commons (CC) y cuadros del video de Samay hecho con IA.</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+	// el video de presentación (con o sin animaciones)
+	const v = document.getElementById('presentacion'), play = document.getElementById('play');
+	play.addEventListener('click', () => { v.controls = true; v.muted = false; v.play(); play.hidden = true; });
+	// palabras de la cita
+	const cita = document.querySelector('[data-llena]');
+	cita.innerHTML = cita.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' ');
+	const barra = document.getElementById('barra');
+	const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (quieto || !window.gsap) { barra.classList.add('es-clara'); return; }
+	gsap.registerPlugin(ScrollTrigger);
+	if (window.Lenis) {
+		const lenis = new Lenis({lerp: 0.085});
+		lenis.on('scroll', ScrollTrigger.update);
+		gsap.ticker.add((t) => lenis.raf(t * 1000));
+		gsap.ticker.lagSmoothing(0);
+		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const d = document.querySelector(a.getAttribute('href')); if (d) { e.preventDefault(); lenis.scrollTo(d); } }));
+	}
+
+	// 1. intro: llegan tres fotos; la del centro se abre a la portada con el video
+	gsap.set(barra, {opacity: 0});
+	const tl = gsap.timeline({defaults: {ease: 'power3.out'}});
+	tl.from('.portada__marca', {opacity: 0, y: 12, duration: 0.6})
+		.fromTo('#medio', {clipPath: 'inset(36% 39% 30% 39% round 6px)', rotate: -3, scale: 1.02}, {clipPath: 'inset(36% 39% 30% 39% round 6px)', rotate: -3, duration: 0}, 0)
+		.from('#medio', {yPercent: 70, duration: 0.9}, 0.2)
+		.from('#t1', {y: '70vh', rotate: -24, duration: 0.9}, 0.35)
+		.from('#t2', {y: '70vh', rotate: 22, duration: 0.9}, 0.45)
+		.to('#t1', {x: '-30vw', rotate: -16, opacity: 0, duration: 0.9, ease: 'power2.in'}, 1.6)
+		.to('#t2', {x: '30vw', rotate: 16, opacity: 0, duration: 0.9, ease: 'power2.in'}, 1.6)
+		.to('.portada__marca', {opacity: 0, duration: 0.4}, 1.6)
+		.to('#medio', {clipPath: 'inset(0% 0% 0% 0% round 0px)', rotate: 0, scale: 1, duration: 1.3, ease: 'power3.inOut'}, 1.7)
+		.from('.portada h1 .linea > span', {yPercent: 110, stagger: 0.12, duration: 1}, 2.6)
+		.from('.portada__sub', {opacity: 0, y: 16, duration: 0.8}, 2.9)
+		.to(barra, {opacity: 1, duration: 0.6}, 2.9);
+
+	// la barra cambia a crema después de la portada
+	ScrollTrigger.create({trigger: '.portada', start: 'bottom 80px', onEnter: () => barra.classList.add('es-clara'), onLeaveBack: () => barra.classList.remove('es-clara')});
+	// la portada se aleja al bajar
+	gsap.to('#medio', {scale: 1.08, ease: 'none', scrollTrigger: {trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true}});
+
+	// 2. la cita se llena palabra por palabra
+	gsap.to('[data-llena] span', {opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: {trigger: '.cita', start: 'top 70%', end: 'bottom 55%', scrub: true}});
+
+	// 3. eventos: cada foto se descubre de abajo hacia arriba
+	gsap.utils.toArray('.evento__foto').forEach((f) => {
+		gsap.fromTo(f, {clipPath: 'inset(100% 0 0 0 round 14px)'}, {clipPath: 'inset(0% 0 0 0 round 14px)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: f, start: 'top 85%'}});
+		gsap.from(f.querySelector('img'), {scale: 1.25, duration: 1.6, ease: 'power3.out', scrollTrigger: {trigger: f, start: 'top 85%'}});
+	});
+
+	// 4. lo que hacemos: fondo con paralaje y lista escalonada
+	gsap.to('[data-paralaje]', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.hacemos', start: 'top bottom', end: 'bottom top', scrub: true}});
+	gsap.from('[data-lista] > div', {y: 40, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'power3.out', scrollTrigger: {trigger: '[data-lista]', start: 'top 75%'}});
+
+	// 5. datos y video
+	gsap.from('[data-datos] > div', {y: 60, opacity: 0, stagger: 0.12, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: '[data-datos]', start: 'top 80%'}});
+	gsap.from('.reproductor', {scale: 0.9, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.conocenos', start: 'top 70%'}});
+	gsap.to('[data-banda]', {yPercent: 10, ease: 'none', scrollTrigger: {trigger: '.banda', start: 'top bottom', end: 'bottom top', scrub: true}});
+	gsap.from('.banda h2', {y: 60, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.banda', start: 'top 65%'}});
+})();
+</script>
+</body>
+</html>

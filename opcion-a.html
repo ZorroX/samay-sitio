@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samay Eventos · Opción A · Álbum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Montserrat:wght@400;500;600&family=Caveat:wght@500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+<style>
+/* Opción A, "Álbum": la página es un álbum de fotos sobre el durazno de Samay. Polaroids que se barajan, se abren en
+   abanico y caen en orden; círculos suaves que flotan con el scroll; títulos enormes y delgados en terracota. */
+:root {
+	--durazno: #febe99; --claro: #fedfbf; --crema: #fff6ee; --cacao: #4a2a1e; --terracota: #b84c2b; --cenote: #1f7a75;
+	--display: "Jost", "Segoe UI", sans-serif; --texto: "Montserrat", "Segoe UI", sans-serif; --mano: "Caveat", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--claro); color: var(--cacao); font: 400 16px/1.6 var(--texto); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+a { color: inherit; }
+.mono { display: inline-block; background: currentColor; -webkit-mask: url("img/sm-mascara.png") center / contain no-repeat; mask: url("img/sm-mascara.png") center / contain no-repeat; aspect-ratio: 468 / 354; }
+
+/* barra */
+.barra { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 4vw, 48px); }
+.barra .mono { width: 54px; color: var(--cacao); }
+.barra nav { display: flex; gap: 28px; align-items: center; font-size: 14px; font-weight: 500; }
+.barra nav a { text-decoration: none; }
+.boton { display: inline-flex; align-items: center; gap: 10px; background: var(--terracota); color: #fff; border-radius: 999px; padding: 12px 22px; font: 600 14px/1 var(--texto); text-decoration: none; transition: transform .25s, background .25s; }
+.boton:hover { transform: translateY(-2px); background: #9f3f22; }
+.boton--claro { background: var(--crema); color: var(--cacao); }
+.boton--claro:hover { background: #fff; }
+@media (max-width: 760px) { .barra nav a:not(.boton) { display: none; } }
+@media (max-width: 600px) { .capitulo .collage { height: 300px; } .capitulo .collage .pola { width: 128px; } }
+
+/* intro: la pila de fotos */
+.intro { position: fixed; inset: 0; z-index: 50; background: var(--claro); display: grid; place-items: center; }
+.intro__pila { position: relative; width: min(260px, 52vw); aspect-ratio: 4 / 5; }
+.intro__pila .pola { position: absolute; inset: 0; }
+.intro__saltar { position: absolute; bottom: 28px; right: 28px; background: none; border: 1px solid var(--cacao); color: var(--cacao); border-radius: 999px; padding: 8px 16px; font: 500 13px var(--texto); cursor: pointer; }
+.pola { background: #fff; padding: 10px 10px 34px; box-shadow: 0 14px 30px rgba(74, 42, 30, .18); }
+.pola img { width: 100%; height: 100%; object-fit: cover; }
+.pola figcaption { font: 500 22px/1 var(--mano); color: var(--cacao); padding-top: 8px; }
+
+/* círculos */
+.circulo { position: absolute; border-radius: 50%; background: var(--durazno); z-index: 0; pointer-events: none; }
+
+/* portada */
+.portada { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 16px 80px; overflow: hidden; }
+.portada__marca { position: relative; z-index: 1; display: grid; justify-items: center; gap: 18px; }
+.portada .mono { width: min(420px, 70vw); color: var(--cacao); }
+.portada__nombre { font: 300 clamp(28px, 4vw, 48px)/1 var(--display); letter-spacing: .5em; margin: 0; padding-left: .5em; }
+.portada__nombre span { display: inline-block; }
+.portada__linea { font: 600 13px/1 var(--texto); letter-spacing: .35em; text-transform: uppercase; color: var(--terracota); margin: 0; }
+.portada__frase { max-width: 34ch; font-size: 18px; margin: 18px auto 0; }
+.portada__bajar { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font: 500 12px var(--texto); letter-spacing: .2em; text-transform: uppercase; z-index: 1; }
+
+/* cinta */
+.cinta { overflow: hidden; border-block: 1px solid rgba(74, 42, 30, .25); padding: 18px 0; background: var(--claro); position: relative; z-index: 1; }
+.cinta__pista { display: flex; width: max-content; animation: cinta 38s linear infinite; }
+.cinta__pista span { font: 300 clamp(22px, 3vw, 38px)/1 var(--display); letter-spacing: .25em; text-transform: uppercase; padding-right: 2.5em; white-space: nowrap; color: var(--terracota); }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* capítulos */
+.capitulo { position: relative; padding: clamp(80px, 12vw, 160px) clamp(16px, 4vw, 48px); overflow: hidden; }
+.capitulo__titulo { position: relative; z-index: 1; font: 200 clamp(64px, 15vw, 220px)/.9 var(--display); color: var(--terracota); text-transform: uppercase; letter-spacing: -.02em; margin: 0; text-align: center; }
+.capitulo__texto { position: relative; z-index: 1; max-width: 46ch; margin: 18px auto 0; text-align: center; font-size: 17px; }
+.collage { position: relative; z-index: 1; height: clamp(360px, 46vw, 560px); margin-top: clamp(32px, 5vw, 64px); }
+.collage .pola { position: absolute; left: 50%; top: 50%; width: clamp(180px, 22vw, 300px); aspect-ratio: 4 / 5; transform: translate(-50%, -50%); }
+.collage .pola img { height: calc(100% - 0px); }
+
+/* pasos */
+.pasos { position: relative; padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 48px); background: var(--crema); overflow: hidden; }
+.pasos h2, .invitados h2, .cierre h2 { font: 300 clamp(40px, 6vw, 84px)/1 var(--display); margin: 0 0 12px; letter-spacing: -.01em; position: relative; z-index: 1; }
+.pasos > p { max-width: 50ch; position: relative; z-index: 1; margin: 0 0 48px; }
+.pasos__fila { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); }
+.pasos__fila .pola { aspect-ratio: auto; padding-bottom: 18px; }
+.pasos__fila .pola img { aspect-ratio: 1; height: auto; }
+.pasos__fila .pola:nth-child(odd) { rotate: -2.5deg; } .pasos__fila .pola:nth-child(even) { rotate: 2deg; margin-top: 28px; }
+.pasos__fila h3 { font: 500 26px/1 var(--mano); margin: 12px 0 4px; color: var(--terracota); }
+.pasos__fila p { margin: 0; font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) { .pasos__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pasos__fila { grid-template-columns: minmax(0, 1fr); } .pasos__fila .pola:nth-child(even) { margin-top: 0; } }
+
+/* invitados */
+.invitados { position: relative; padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; overflow: hidden; }
+.invitados__texto { position: relative; z-index: 1; }
+.invitados__texto ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+.invitados__texto li { border-top: 1px solid rgba(74, 42, 30, .25); padding-top: 14px; }
+.invitados__texto b { display: block; font: 300 24px/1.2 var(--display); }
+.telefono { position: relative; z-index: 1; justify-self: center; width: min(320px, 80vw); aspect-ratio: 9 / 18.5; background: var(--cacao); border-radius: 44px; padding: 12px; box-shadow: 0 30px 60px rgba(74, 42, 30, .3); }
+.telefono__pantalla { width: 100%; height: 100%; border-radius: 34px; background: var(--crema); overflow: hidden; display: flex; flex-direction: column; }
+.inv { background: var(--durazno); padding: 26px 18px 18px; text-align: center; }
+.inv .mono { width: 64px; color: #fff; }
+.inv__nombre { font: 500 40px/1 var(--mano); color: #fff; margin: 4px 0 2px; }
+.inv__que { font: 600 10px var(--texto); letter-spacing: .3em; text-transform: uppercase; color: var(--cacao); }
+.inv__pases { margin: 14px auto 0; background: var(--crema); border-radius: 12px; padding: 10px; font-size: 12px; }
+.muro { padding: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.muro__titulo { grid-column: 1 / -1; font: 600 11px var(--texto); letter-spacing: .15em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.muro img { aspect-ratio: 1; object-fit: cover; border-radius: 6px; width: 100%; }
+@media (max-width: 820px) { .invitados { grid-template-columns: minmax(0, 1fr); } }
+
+/* cierre */
+.cierre { position: relative; background: var(--terracota); color: var(--crema); text-align: center; padding: clamp(100px, 14vw, 180px) 16px; overflow: hidden; }
+.cierre .circulo { background: #c96441; }
+.cierre h2 { font-size: clamp(48px, 9vw, 140px); text-transform: uppercase; font-weight: 200; }
+.cierre p { position: relative; z-index: 1; max-width: 44ch; margin: 0 auto 32px; font-size: 18px; }
+.cierre .boton { position: relative; z-index: 1; }
+footer { background: var(--cacao); color: var(--claro); padding: 40px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; font-size: 13px; }
+footer .mono { width: 46px; color: var(--durazno); }
+footer small { opacity: .75; }
+
+/* sin movimiento: todo en su lugar final */
+@media (prefers-reduced-motion: reduce) {
+	.intro { display: none; }
+	.cinta__pista { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+	<div class="intro__pila" id="pila"></div>
+	<button class="intro__saltar" id="saltar" type="button">Saltar</button>
+</div>
+
+<header class="barra">
+	<a href="#top" aria-label="Samay Eventos, inicio"><span class="mono" aria-hidden="true"></span></a>
+	<nav aria-label="Principal">
+		<a href="#eventos">Eventos</a>
+		<a href="#como">Cómo funciona</a>
+		<a href="#invitados">Invitados</a>
+		<a class="boton" href="#cotiza">Cotiza tu evento</a>
+	</nav>
+</header>
+
+<main id="top">
+	<section class="portada" aria-labelledby="nombre">
+		<span class="circulo" data-flota="-120" style="width:46vw;height:46vw;left:-14vw;top:8vh"></span>
+		<span class="circulo" data-flota="90" style="width:30vw;height:30vw;right:-8vw;bottom:-6vh"></span>
+		<div class="portada__marca">
+			<span class="mono" id="monograma" aria-hidden="true"></span>
+			<h1 class="portada__nombre" id="nombre" aria-label="Samay"><span>S</span><span>A</span><span>M</span><span>A</span><span>Y</span></h1>
+			<p class="portada__linea">Eventos en Mérida</p>
+			<p class="portada__frase">Nosotros resolvemos todo para que tú solo vivas el momento.</p>
+		</div>
+		<span class="portada__bajar">Baja para ver el álbum</span>
+	</section>
+
+	<div class="cinta" aria-hidden="true"><div class="cinta__pista">
+		<span>Mérida · Yucatán · Bodas · XV años · Bautizos · Fiestas · Empresas ·</span>
+		<span>Mérida · Yucatán · Bodas · XV años · Bautizos · Fiestas · Empresas ·</span>
+	</div></div>
+
+	<section class="capitulo" id="eventos" aria-labelledby="c1">
+		<span class="circulo" data-flota="-80" style="width:28vw;height:28vw;right:6vw;top:6vh"></span>
+		<h2 class="capitulo__titulo" id="c1">Bodas</h2>
+		<p class="capitulo__texto">Religiosa, civil o simbólica, en hacienda, jardín o salón, con banquete yucateco y música hasta el final.</p>
+		<div class="collage" data-abanico>
+			<figure class="pola"><img src="img/anillos.webp" alt="Manos que colocan un anillo de boda"></figure>
+			<figure class="pola"><img src="img/mesa-jardin.webp" alt="Mesa al aire libre con velas y flores rojas"></figure>
+			<figure class="pola"><img src="img/ramo.webp" alt="Ramo de rosas y peonías"></figure>
+		</div>
+	</section>
+
+	<section class="capitulo" aria-labelledby="c2">
+		<span class="circulo" data-flota="100" style="width:34vw;height:34vw;left:-6vw;top:20vh"></span>
+		<h2 class="capitulo__titulo" id="c2">XV años</h2>
+		<p class="capitulo__texto">Vals con chambelanes, DJ, fotografía y snack bar de marquesitas para que nadie se quede sin bailar.</p>
+		<div class="collage" data-abanico>
+			<figure class="pola"><img src="img/salon.webp" alt="Salón con mesas redondas y sillas doradas"></figure>
+			<figure class="pola"><img src="img/pastel.webp" alt="Pastel de tres pisos con rosas naranjas"></figure>
+			<figure class="pola"><img src="img/velas.webp" alt="Centro de mesa con un farol y velas"></figure>
+		</div>
+	</section>
+
+	<section class="capitulo" aria-labelledby="c3">
+		<span class="circulo" data-flota="-90" style="width:24vw;height:24vw;right:10vw;bottom:4vh"></span>
+		<h2 class="capitulo__titulo" id="c3">Fiestas</h2>
+		<p class="capitulo__texto">Bautizos, cumpleaños, posadas y eventos de empresa, con cochinita, botanas y papel picado.</p>
+		<div class="collage" data-abanico>
+			<figure class="pola"><img src="img/papel-picado.webp" alt="Papel picado de colores de noche"></figure>
+			<figure class="pola"><img src="img/cochinita.webp" alt="Cochinita pibil en un plato de barro"></figure>
+			<figure class="pola"><img src="img/video-12-5.jpg" alt="Invitados en mesas redondas en un jardín con luces"></figure>
+		</div>
+	</section>
+
+	<section class="pasos" id="como" aria-labelledby="pasos-h">
+		<span class="circulo" data-flota="-60" style="width:22vw;height:22vw;right:-6vw;top:-6vw;background:var(--claro)"></span>
+		<h2 id="pasos-h">Así se arma tu evento</h2>
+		<p>Cuatro fotos, cuatro pasos. Todo en el mismo sitio y con Samay detrás de cada proveedor.</p>
+		<div class="pasos__fila" data-caen>
+			<figure class="pola"><img src="img/mesa.webp" alt="Mesa puesta con vajilla de flores"><h3>1. Cotiza</h3><p>Eliges qué celebras y para cuántos; el precio sale exacto, con IVA.</p></figure>
+			<figure class="pola"><img src="img/anillos.webp" alt="Manos con anillos"><h3>2. Aparta</h3><p>Un anticipo por transferencia y un solo contrato con Samay.</p></figure>
+			<figure class="pola"><img src="img/ramo.webp" alt="Ramo de flores"><h3>3. Invita</h3><p>Cada invitado recibe su invitación con su nombre y sus pases.</p></figure>
+			<figure class="pola"><img src="img/papel-picado.webp" alt="Papel picado de noche"><h3>4. Vive</h3><p>Tus invitados ven su mesa y suben sus fotos al muro del evento.</p></figure>
+		</div>
+	</section>
+
+	<section class="invitados" id="invitados" aria-labelledby="inv-h">
+		<span class="circulo" data-flota="80" style="width:36vw;height:36vw;left:-10vw;bottom:-10vw"></span>
+		<div class="invitados__texto">
+			<h2 id="inv-h">Tus invitados también tienen su álbum</h2>
+			<ul>
+				<li><b>Su invitación</b>Con su nombre, sus pases y el botón para confirmar.</li>
+				<li><b>Su mesa</b>La noche del evento ven dónde se sientan y los avisos del vals.</li>
+				<li><b>El muro de fotos</b>Suben sus fotos desde el celular, sin app. Tú decides qué se queda.</li>
+			</ul>
+		</div>
+		<div class="telefono" aria-label="Ejemplo del sitio del invitado" role="img">
+			<div class="telefono__pantalla">
+				<div class="inv"><span class="mono" aria-hidden="true"></span><p class="inv__nombre">Valeria</p><p class="inv__que">Mis XV años</p><p class="inv__pases">Familia Pérez · 4 pases · Mesa 7</p></div>
+				<div class="muro" data-muro>
+					<p class="muro__titulo"><span>Muro de fotos</span><span>♥ 128</span></p>
+					<img src="img/velas.webp" alt=""><img src="img/pastel.webp" alt=""><img src="img/salon.webp" alt="">
+					<img src="img/video-14-2.jpg" alt=""><img src="img/papel-picado.webp" alt=""><img src="img/mesa-jardin.webp" alt="">
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cierre" id="cotiza" aria-labelledby="cierre-h">
+		<span class="circulo" data-flota="-70" style="width:40vw;height:40vw;left:-12vw;top:-12vw"></span>
+		<span class="circulo" data-flota="70" style="width:26vw;height:26vw;right:-6vw;bottom:-8vw"></span>
+		<h2 id="cierre-h">Cotiza tu evento</h2>
+		<p>Dinos qué celebras, cuándo y cuántos son. Te mandamos el paquete con el precio exacto de cada proveedor.</p>
+		<a class="boton boton--claro" href="mailto:hola@samay.example">Cotiza tu evento</a>
+	</section>
+</main>
+
+<footer>
+	<span class="mono" aria-hidden="true"></span>
+	<span>Samay Eventos · Mérida, Yucatán</span>
+	<small>Fotos provisionales: Wikimedia Commons (CC) y cuadros del video de presentación de Samay hecho con IA.</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+	const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const intro = document.getElementById('intro');
+	if (quieto || !window.gsap) { intro.remove(); return; }
+	gsap.registerPlugin(ScrollTrigger);
+	let lenis = null;
+	if (window.Lenis) {
+		lenis = new Lenis({lerp: 0.09});
+		lenis.on('scroll', ScrollTrigger.update);
+		gsap.ticker.add((t) => lenis.raf(t * 1000));
+		gsap.ticker.lagSmoothing(0);
+		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const d = document.querySelector(a.getAttribute('href')); if (d) { e.preventDefault(); lenis.scrollTo(d, {offset: 0}); } }));
+	}
+
+	// 1. la pila de fotos que se baraja y abre la página
+	const fotos = ['anillos.webp', 'velas.webp', 'pastel.webp', 'ramo.webp', 'papel-picado.webp', 'mesa-jardin.webp'];
+	const pila = document.getElementById('pila');
+	fotos.forEach((f) => { const p = document.createElement('figure'); p.className = 'pola'; p.innerHTML = `<img src="img/${f}" alt="">`; pila.appendChild(p); });
+	lenis && lenis.stop();
+	document.body.style.overflow = 'hidden';
+	const portada = gsap.timeline({paused: true})
+		.from('#monograma', {clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'power2.inOut'})
+		.from('.portada__nombre span', {yPercent: 120, opacity: 0, stagger: 0.07, duration: 0.8, ease: 'power3.out'}, '-=0.6')
+		.from('.portada__linea, .portada__frase, .portada__bajar', {y: 20, opacity: 0, stagger: 0.12, duration: 0.7}, '-=0.4')
+		.from('.portada .circulo', {scale: 0.4, opacity: 0, stagger: 0.15, duration: 1.4, ease: 'power2.out'}, 0);
+	const abrir = () => {
+		gsap.to(pila, {y: -40, scale: 0.85, opacity: 0, duration: 0.6, ease: 'power2.in'});
+		gsap.to(intro, {opacity: 0, duration: 0.6, delay: 0.25, onComplete: () => { intro.remove(); document.body.style.overflow = ''; lenis && lenis.start(); ScrollTrigger.refresh(); }});
+		portada.play();
+	};
+	const barajar = gsap.timeline({onComplete: abrir});
+	gsap.utils.toArray('#pila .pola').forEach((p, i) => {
+		barajar.fromTo(p, {y: '-120vh', rotate: gsap.utils.random(-30, 30), opacity: 1}, {y: 0, rotate: gsap.utils.random(-9, 9), duration: 0.55, ease: 'back.out(1.4)'}, i * 0.32);
+	});
+	document.getElementById('saltar').addEventListener('click', () => { barajar.kill(); abrir(); });
+
+	// 2. círculos que flotan con el scroll
+	gsap.utils.toArray('[data-flota]').forEach((c) => {
+		gsap.to(c, {y: Number(c.dataset.flota), ease: 'none', scrollTrigger: {trigger: c.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}});
+	});
+
+	// 3. capítulos: el título entra y las fotos se abren en abanico desde una pila
+	const abanico = [[-118, 4, -9], [0, -6, 2], [118, 6, 8]];
+	gsap.utils.toArray('.capitulo').forEach((cap) => {
+		gsap.from(cap.querySelector('.capitulo__titulo'), {yPercent: 40, opacity: 0, letterSpacing: '0.12em', duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: cap, start: 'top 75%'}});
+		const pol = cap.querySelectorAll('.pola');
+		const ancho = Math.min(window.innerWidth, 1200);
+		pol.forEach((p, i) => {
+			const [x, y, r] = abanico[i];
+			gsap.fromTo(p, {xPercent: -50, yPercent: -50, x: 0, y: 60, rotate: (i - 1) * 3, scale: 0.86}, {xPercent: -50, yPercent: -50, x: x * ancho / 520, y, rotate: r, scale: 1, ease: 'power2.out', scrollTrigger: {trigger: cap.querySelector('.collage'), start: 'top 85%', end: 'top 35%', scrub: 0.8}});
+		});
+	});
+
+	// 4. los pasos caen uno tras otro; el muro se llena de fotos
+	gsap.from('[data-caen] .pola', {y: -140, opacity: 0, rotate: () => gsap.utils.random(-14, 14), stagger: 0.18, duration: 0.9, ease: 'bounce.out', scrollTrigger: {trigger: '[data-caen]', start: 'top 80%'}});
+	gsap.from('[data-muro] img', {scale: 0, opacity: 0, stagger: 0.12, duration: 0.5, ease: 'back.out(2)', scrollTrigger: {trigger: '[data-muro]', start: 'top 80%'}});
+	gsap.from('.telefono', {y: 80, rotate: 6, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.invitados', start: 'top 70%'}});
+	gsap.from('.cierre h2', {scale: 0.8, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.cierre', start: 'top 70%'}});
+})();
+</script>
+</body>
+</html>
